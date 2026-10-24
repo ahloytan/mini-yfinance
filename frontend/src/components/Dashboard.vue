@@ -7,13 +7,14 @@
                 id="operating-cash-flow"
                 label="Operating Cash Flow"
                 :data="prepareChartData('operatingCashFlow', 'Operating Cash Flow', 'operatingCashFlowTTM', 'rgba(255, 159, 64, 1)')"
-                
+                :options="chartOptions"
             />
             <Line
                 class="my-4 md:mt-8"
                 id="free-cash-flow"
                 label="Free Cash Flow"
                 :data="prepareChartData('freeCashFlow', 'Free Cash Flow', 'freeCashFlowTTM', 'rgba(75, 192, 192, 1)')"
+                :options="chartOptions"
             />
         </div>
         <div class="chart mx-auto md:p-8">
@@ -21,12 +22,14 @@
                 id="net-income"
                 label="Net Income"
                 :data="prepareChartData('netIncomeFromContinuingOperations', 'Net Income', 'netIncomeFromContinuingOperationsTTM', 'rgba(54, 162, 235, 1)')"
+                :options="chartOptions"
             />
             <Line
                 class="my-4 md:mt-8"
                 id="total-revenue"
                 label="Total Revenue"
                 :data="prepareChartData('totalRevenue', 'Total Revenue', 'incomeStatementTTM', 'rgba(153, 102, 255, 1)')"
+                :options="chartOptions"
             />
         </div>
     </div>
@@ -52,11 +55,16 @@ export default {
         SearchBar,
         LoadingScreen 
     },
-    data(){
+    data() {
         return {
             chartOptions: {
                 responsive: true,
-                // maintainAspectRatio: false
+                // maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        onClick: (e) => e.stopPropagation()
+                    }
+                }
             },
             isInView: false,
         }

@@ -26,9 +26,6 @@
           </button>
         </div>
         <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
-          <div class="flex flex-shrink-0 items-center">
-            <img class="h-8 w-auto" src="../assets/tailwind.png" alt="Tailwind" width="40" height="40">
-          </div>
           <div class="hidden sm:ml-6 sm:block">
             <div class="flex space-x-4">
               <a href="/dashboard" :class="activeLink('/dashboard', '/')" class="rounded-md px-3 py-2 text-sm font-medium" aria-label="Dashboard">Dashboard</a>
@@ -39,19 +36,19 @@
           </div>
         </div>
         <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-          <button type="button" class="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800">
+          <!-- <button type="button" class="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800">
             <a href="https://www.youtube.com/watch?v=fcZXfoB2f70&ab_channel=RickrollNoads" target="_blank" aria-label="Notification"><span class="absolute -inset-1.5"></span></a>
             <span class="sr-only">View notifications</span>
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
             </svg>
-          </button>
+          </button> -->
   
           <!-- Profile dropdown -->
           <div class="relative ml-3">
             <div>
               <button type="button" class="relative flex rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
-                <a href="https://sentx.io/nft-manager/dead-pixels-ghost-club/4423"  target="_blank" aria-label="Magic Eden">
+                <a href="https://ahloytan.netlify.app/"  target="_blank" aria-label="Magic Eden">
                   <span class="absolute -inset-1.5"></span>
                 </a>
                 <span class="sr-only">Open user menu</span>
