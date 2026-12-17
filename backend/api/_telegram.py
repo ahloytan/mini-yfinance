@@ -4,7 +4,7 @@ from ._variables import *
 import yfinance as yf
 
 
-def send_message(chat_id: int, text: str, reply_markup: dict = None):
+def send_message(chat_id, text, reply_markup = None):
     payload = {"chat_id": chat_id, "text": text}
     if reply_markup:
         payload["reply_markup"] = reply_markup
@@ -72,10 +72,18 @@ def get_stock_info(stock):
     low_52w = hist["Low"].min()
     from_high_pct = ((current_price - high_52w) / high_52w) * 100
 
+    emoji = "🟢"
+    if from_high_pct < -20:
+        emoji = "🔴"
+    elif from_high_pct < -10:
+        emoji = "🟠"
+    elif from_high_pct < -5:
+        emoji = "🟡"
+
     return (
         f"<b>{ticker_raw}</b>\n\n"
         f"Price: <b>{current_price:.2f} ({daily_change_pct:+.1f}%)</b>\n"
         f"52w high: <b>{high_52w:.2f} ({high_52w_date})</b>\n"
         f"52w low: <b>{low_52w:.2f}</b>\n"
-        f"From high: <b>{from_high_pct:.1f}%</b>"
+        f"From high: <b>{from_high_pct:.1f}%</b> {emoji}"
     )
