@@ -1,13 +1,7 @@
 import datetime
 from curl_cffi import requests
 from bs4 import BeautifulSoup
-import os
-
-if os.getenv('ENV') == 'production':
-    from ._variables import *
-else:
-    from ._variables import *
-
+from ._variables import *
 
 def conversion(value, rate):
     million = 1000000

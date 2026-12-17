@@ -4,6 +4,7 @@ import os
 import json
 from timeit import default_timer as timer
 from concurrent.futures import ThreadPoolExecutor
+from ._telegram import *
 
 if os.getenv('ENV') == 'production':
     from ._util import conversion, is_float, get_soup
@@ -202,6 +203,54 @@ def search_tickers():
 
     return jsonify({"code": 200, "data": response['quotes']}), 200
 
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    update = request.get_json()
+    if not update or "message" not in update:
+        return {"ok": True}, 200
+
+    message = update["message"]
+    chat_id = message["chat"]["id"]
+    text = message.get("text", "").strip()
+    if not text.startswith("/"):
+        return {"ok": True}, 200
+
+    parts = text.split(maxsplit=1)
+    command = parts[0].split("@")[0].lower()
+    arg = parts[1] if len(parts) > 1 else ""
+
+    try:
+        if command == "/start":
+            reply = "Welcome fellow investor! Tap a command below or type /info <ticker> or /strategy."
+            send_message(chat_id, reply, reply_markup=get_main_menu())
+
+            return {"ok": True}, 200
+
+        elif command == "/fng":
+            reply = get_fng_data()
+        elif command == "/info":
+            reply = get_stock_info(arg) if arg else "Usage: /info cspx"
+        elif command == "/strategy":
+            reply = (
+                "<b>📉 Drawdown Guide (From 52w High)</b>\n\n"
+                "🟢 <b>0% to -5% — Normal</b>\n"
+                "Near the high. Just continue your usual buying.\n\n"
+                "🟡 <b>-5% to -10% — Routine Pullback</b>\n"
+                "Happens several times a year.\n\n"
+                "🟠 <b>-10% to -20% — Correction</b>\n"
+                "Deploying extra cash starts to make sense.\n\n"
+                "🔴 <b>Below -20% — Bear Market</b>\n"
+                "Deploy in stages rather than all at once."
+            )
+        else:
+            return {"ok": True}, 200
+        
+    except Exception as e:
+        reply = f"Error fetching data: {e}"
+
+    send_message(chat_id, reply)
+
+    return {"ok": True}, 200
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
