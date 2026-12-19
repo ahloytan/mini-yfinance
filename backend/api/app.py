@@ -221,10 +221,10 @@ def webhook():
 
     try:
         if command == "/start":
-            reply = "Welcome fellow investor! Tap a command below or type /info <ticker> or /strategy."
-            send_message(chat_id, reply, reply_markup=get_main_menu())
+            reply = "Welcome fellow investor! Get started by typing /info &lt;ticker&gt; or /strategy."
+            # send_message(chat_id, reply, reply_markup=get_main_menu())
 
-            return {"ok": True}, 200
+            # return {"ok": True}, 200
 
         elif command == "/fng":
             reply = get_fng_data()
